@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Isla del Cálculo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0b4f7a;--sea2:#1d8fc4;--sand:#f6e3b4;--parch:#fff6dc;--ink:#3b2a14;--gold:#f4b400;--red:#c0392b;--ok:#2e8b57;--bad:#d9822b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sea:#07324f;--sea2:#0f5f88}}
+*{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:"Fredoka","Trebuchet MS",Arial,sans-serif;color:#fff;font-size:18px;line-height:1.5;background:linear-gradient(#0b4f7a,#1d8fc4 40%,#0b4f7a)}
+h1,h2,h3{margin:0 0 .4em;line-height:1.15}
+section{max-width:960px;margin:0 auto;padding:44px 18px}
+h2{font-size:2rem;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.hero{text-align:center;padding:24px 14px 0;background:linear-gradient(#ffd66b,#ffb36b 55%,#6fc3e8)}
+.hero h1{font-size:clamp(2.2rem,8vw,4rem);color:#fff;text-shadow:0 4px 0 #8a4b12}
+.hero p{color:#5a3412;font-weight:600;margin:0 auto 14px;max-width:560px}
+.hero svg{display:block;width:100%;max-width:760px;margin:0 auto;height:auto}
+.btn{font:inherit;font-weight:700;border:0;border-radius:40px;padding:12px 22px;cursor:pointer;background:var(--gold);color:#3b2a14;box-shadow:0 4px 0 #b88500;margin:4px}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b88500}
+.btn.alt{background:#fff;box-shadow:0 4px 0 #9db}.btn[disabled]{opacity:.45;cursor:not-allowed}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:#3b2a14}
+nav a{color:#ffe9a8;text-decoration:none;font-weight:600;padding:4px 12px;border-radius:20px}nav a:hover{background:#6b4a22}
+.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}
+.scene{background:var(--parch);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.scene .pic{height:120px;display:flex;align-items:center;justify-content:center;font-size:44px;letter-spacing:6px}
+.scene div.t{padding:12px 14px 16px;font-size:16px}.scene b{display:block;font-size:19px;margin-bottom:2px}
+.cap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center}
+.cap svg{width:190px;flex:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+.bubble{flex:1 1 300px;background:var(--parch);color:var(--ink);border-radius:22px;padding:18px 20px;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.bubble.talk{outline:4px solid var(--gold)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.chip{font:inherit;font-weight:700;border:3px solid #fff;background:rgba(255,255,255,.12);color:#fff;border-radius:16px;padding:6px 12px;cursor:pointer;min-width:54px}
+.chip.on{background:var(--gold);color:#3b2a14;border-color:#fff}.chip.pass{background:var(--ok)}.chip.fail{background:var(--bad)}
+.card{background:var(--parch);color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 8px 0 rgba(0,0,0,.28);border:4px solid #c89b4a}
+.card h3{font-size:1.5rem;color:#7a3e0e}.qn{font-weight:700;color:#8a6a3a}
+.q{font-size:1.35rem;font-weight:600;margin:6px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.opt{font:inherit;font-size:1.3rem;font-weight:700;padding:14px;border-radius:16px;border:3px solid #c89b4a;background:#fff;color:var(--ink);cursor:pointer}
+.opt:hover:not([disabled]){background:#ffeab0}.opt.good{background:#b9f0c9;border-color:var(--ok)}.opt.wrong{background:#ffd9b8;border-color:var(--bad);opacity:.75}
+.fb{min-height:60px;margin:14px 0 4px;padding:10px 14px;border-radius:14px;font-size:1.05rem}
+.fb.good{background:#d6f5df;color:#14532d}.fb.bad{background:#ffe8cf;color:#7c3a00}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.fig{display:block;margin:0 auto 8px}
+.prog{height:14px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden;max-width:420px;margin:10px auto}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.reward{text-align:center}.reward .card{max-width:520px;margin:18px auto 0}
+.reward svg{width:240px;max-width:80%}
+.reward input{font:inherit;font-size:1.1rem;padding:8px 14px;border-radius:14px;border:3px solid #c89b4a;text-align:center;max-width:260px;width:100%}
+footer{text-align:center;padding:20px;font-size:14px;opacity:.85}
+.stars{font-size:1.6rem;letter-spacing:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+<h1>⚓ La Isla del Cálculo ⚓</h1>
+<p>¡Ayuda al capitán Barbaluna a encontrar el tesoro del Rey Número!</p>
+<button class="btn" onclick="document.getElementById('historia').scrollIntoView()">¡Empezar la aventura!</button>
+<svg viewBox="0 0 760 300" role="img" aria-label="Una isla con palmeras, un barco y un mapa del tesoro">
+<circle cx="610" cy="70" r="46" fill="#fff3a0"/><circle cx="610" cy="70" r="34" fill="#ffd23f"/>
+<path d="M0 190 Q95 170 190 190 T380 190 T570 190 T760 190 V300 H0Z" fill="#2aa0d4"/>
+<path d="M0 225 Q95 205 190 225 T380 225 T570 225 T760 225 V300 H0Z" fill="#1d7fb0"/>
+<path d="M220 215 Q380 90 540 215Z" fill="#f2cf84"/><path d="M250 215 Q380 130 510 215Z" fill="#e6b85c"/>
+<path d="M385 150 Q380 100 360 70" stroke="#7a4a1c" stroke-width="12" fill="none" stroke-linecap="round"/>
+<g fill="#2e9b52"><path d="M360 70 Q320 40 290 70 Q330 60 360 70Z"/><path d="M360 70 Q350 30 320 25 Q345 50 360 70Z"/><path d="M360 70 Q400 35 435 55 Q395 55 360 70Z"/><path d="M360 70 Q385 40 380 15 Q370 45 360 70Z"/></g>
+<text x="440" y="200" font-size="34" fill="#c0392b" font-weight="700">✕</text>
+<g transform="translate(90 120)"><path d="M0 60 H110 L95 95 H15Z" fill="#7a4a1c"/><rect x="52" y="0" width="5" height="62" fill="#3b2a14"/><path d="M57 4 L100 40 H57Z" fill="#fff"/><path d="M52 10 L15 42 H52Z" fill="#f5f0e0"/></g>
+<text x="650" y="250" font-size="38">🦜</text><text x="40" y="270" font-size="34">🐙</text>
+</svg>
+</header>
+<nav><a href="#historia">📜 Historia</a><a href="#capitan">🏴‍☠️ Capitán</a><a href="#pruebas">🧮 Pruebas</a><a href="#recompensa">🏅 Insignia</a></nav>
+
+<section id="historia">
+<h2>📜 La historia</h2>
+<p style="text-align:center">Pasa las páginas de esta aventura pirata… ¡y prepárate para zarpar!</p>
+<div class="scenes">
+<div class="scene"><div class="pic" style="background:linear-gradient(#37474f,#78909c)">⛈️🚢🌊</div><div class="t"><b>1. La tormenta</b>Una terrible tormenta ha hundido el barco del capitán Barbaluna.</div></div>
+<div class="scene"><div class="pic" style="background:linear-gradient(#8fd3f4,#f6e3b4)">🏝️🦜🏴‍☠️</div><div class="t"><b>2. La isla misteriosa</b>La tripulación llega nadando a una isla que nadie conoce.</div></div>
+<div class="scene"><div class="pic" style="background:linear-gradient(#f6e3b4,#d9b26a)">🗺️❌🧭</div><div class="t"><b>3. El mapa</b>Entre las rocas aparece un mapa secreto que lleva hasta un tesoro.</div></div>
+<div class="scene"><div class="pic" style="background:linear-gradient(#5b2a86,#e0a030)">👑💎🔢</div><div class="t"><b>4. El Rey Número</b>El tesoro lo escondió el Rey Número… ¡y solo se abre superando cinco pruebas de cálculo!</div></div>
+</div>
+</section>
+
+<section id="capitan">
+<h2>🏴‍☠️ Conoce al capitán Barbaluna</h2>
+<div class="cap">
+<svg viewBox="0 0 200 230" role="img" aria-label="El capitán Barbaluna, un pirata con sombrero, parche y barba">
+<path d="M25 230 Q35 180 72 172 L128 172 Q165 180 175 230Z" fill="#c0392b"/><path d="M88 172 L100 195 L112 172Z" fill="#fff6dc"/>
+<ellipse cx="100" cy="110" rx="48" ry="50" fill="#f2c29b"/>
+<path d="M52 118 Q58 198 100 204 Q142 198 148 118 Q122 152 100 150 Q78 152 52 118Z" fill="#5a3a22"/>
+<path d="M70 132 Q85 118 100 130 Q115 118 130 132 Q115 144 100 136 Q85 144 70 132Z" fill="#5a3a22"/>
+<path d="M88 152 Q100 164 112 152Z" fill="#fff"/>
+<circle cx="82" cy="100" r="6" fill="#222"/><circle cx="82" cy="98" r="2" fill="#fff"/>
+<circle cx="120" cy="100" r="11" fill="#222"/><path d="M52 84 L148 70" stroke="#222" stroke-width="3"/>
+<circle cx="53" cy="120" r="5" fill="none" stroke="#f4b400" stroke-width="3"/>
+<path d="M14 76 Q100 -22 186 76 Q100 56 14 76Z" fill="#2b2d42"/><path d="M14 76 Q100 58 186 76 Q100 88 14 76Z" fill="#454a6e"/>
+<circle cx="100" cy="40" r="14" fill="#fff6dc"/><circle cx="106" cy="36" r="12" fill="#2b2d42"/>
+</svg>
+<div class="bubble" id="bubble">
+<h3>¡Ahoy, grumetes!</h3>
+<p id="speech">¡Ahoy, grumetes! Soy el capitán Barbaluna. Una tormenta hundió mi barco y hemos llegado a esta isla misteriosa. Aquí hemos encontrado un mapa que nos llevará al tesoro del Rey Número. Para conseguirlo, tendréis que superar cinco pruebas matemáticas. ¡Con calma, pensad bien y no os rindáis! Si os equivocáis, no pasa nada: se aprende intentándolo otra vez. ¡Zarpemos, valientes!</p>
+<button class="btn" id="bSpeak">🔊 Escuchar al capitán</button><button class="btn alt" id="bStop">⏹ Parar</button>
+<p id="vnote" style="font-size:14px;margin:6px 0 0;display:none">Tu navegador no tiene voz disponible. ¡Lee el mensaje del capitán!</p>
+</div>
+</div>
+</section>
+
+<section id="pruebas">
+<h2>🧮 Las cinco pruebas</h2>
+<p style="text-align:center;margin:0">Supera al menos <b>4 de las 5 pruebas</b> para conseguir tu insignia. En cada prueba, acierta 2 de las 3 preguntas a la primera.</p>
+<div class="chips" id="chips"></div>
+<div class="card" id="quiz" aria-live="polite"></div>
+</section>
+
+<section id="recompensa" class="reward">
+<h2>🏅 La recompensa del Rey Número</h2>
+<div class="prog"><i id="pbar"></i></div>
+<div id="rstate" style="font-weight:600"></div>
+<div class="card" id="rcard"></div>
+</section>
+<footer>La Isla del Cálculo · Matemáticas de 4.º de Primaria · Proyecto de gamificación educativa</footer>
+
+<script>
+const P=[
+{t:"Prueba 1: Sumas y restas",s:"Las monedas del cofre",ic:"💰",q:[
+{q:"El cofre tiene 245 monedas de oro y encontramos 138 más. ¿Cuántas hay ahora? (245 + 138)",o:["383","373","393","483"],a:"383",h:"Suma por columnas: unidades 5 + 8 = 13. Escribe el 3 y te llevas 1.",e:"245 + 138 = 383."},
+{q:"Había 500 gemas y el loro se llevó 275. ¿Cuántas quedan? (500 − 275)",o:["225","235","325","215"],a:"225",h:"Comprueba tu resta sumando: ¿qué número + 275 da 500?",e:"500 − 275 = 225, porque 225 + 275 = 500."},
+{q:"Barbaluna tenía 340 monedas, encontró 125 y perdió 60. ¿Cuántas tiene al final?",o:["405","465","525","345"],a:"405",h:"Haz primero la suma (340 + 125) y después resta 60.",e:"340 + 125 = 465 y 465 − 60 = 405."}]},
+{t:"Prueba 2: Multiplicaciones",s:"Los barriles de ron… ¡de zumo!",ic:"🛢️",q:[
+{q:"¿Cuánto es 7 × 8?",o:["54","56","63","48"],a:"56",h:"Piensa en la tabla del 7: 7 × 7 = 49… ¡y suma otro 7!",e:"7 × 8 = 56."},
+{q:"Hay 3 barcos pirata con 24 tripulantes cada uno. ¿Cuántos piratas hay? (24 × 3)",o:["62","72","76","82"],a:"72",h:"Multiplica primero las unidades (4 × 3 = 12) y luego las decenas (20 × 3 = 60).",e:"24 × 3 = 12 + 60 = 72."},
+{q:"El cofre tiene 5 bolsas con 12 joyas cada una. ¿Cuántas joyas hay?",o:["17","50","60","70"],a:"60",h:"Son 5 grupos iguales de 12: usa la multiplicación 5 × 12.",e:"5 × 12 = 60 joyas."}]},
+{t:"Prueba 3: Divisiones y fracciones",s:"El reparto del botín",ic:"🪙",q:[
+{q:"¿Cuánto es 36 ÷ 4?",o:["8","9","7","12"],a:"9",h:"Busca en la tabla del 4: ¿qué número × 4 da 36?",e:"36 ÷ 4 = 9, porque 9 × 4 = 36."},
+{q:"Repartimos 20 monedas entre 5 piratas, a partes iguales. ¿Cuántas recibe cada uno?",o:["4","5","15","25"],a:"4",h:"Repartir a partes iguales es dividir: 20 ÷ 5.",e:"20 ÷ 5 = 4 monedas para cada pirata."},
+{q:"¿Cuánto es 1/4 (un cuarto) de 12 monedas?",o:["3","4","6","8"],a:"3",h:"Un cuarto es una de las 4 partes iguales: divide 12 entre 4.",e:"12 ÷ 4 = 3, así que 1/4 de 12 es 3."}]},
+{t:"Prueba 4: Perímetro del rectángulo",s:"La valla del tesoro",ic:"📐",q:[
+{q:"¿Cuál es el perímetro de este rectángulo?",f:[6,4,"m"],o:["24 m","20 m","10 m","14 m"],a:"20 m",h:"El perímetro es la suma de todos los lados: 6 + 4 + 6 + 4.",e:"6 + 4 + 6 + 4 = 20 m."},
+{q:"El patio del fuerte mide 9 m de largo y 5 m de ancho. ¿Cuál es su perímetro?",f:[9,5,"m"],o:["28 m","45 m","14 m","18 m"],a:"28 m",h:"Suma los cuatro lados, o suma largo + ancho y multiplica por 2.",e:"(9 + 5) × 2 = 28 m."},
+{q:"Este mapa mide 12 cm de largo y 3 cm de ancho. ¿Cuánto mide su perímetro?",f:[12,3,"cm"],o:["15 cm","30 cm","36 cm","24 cm"],a:"30 cm",h:"Largo + ancho = 15. Un rectángulo tiene dos largos y dos anchos…",e:"12 + 3 + 12 + 3 = 30 cm."}]},
+{t:"Prueba 5: Operaciones combinadas",s:"La llave del Rey Número",ic:"🗝️",q:[
+{q:"Resuelve: 3 + 4 × 5",o:["35","23","27","17"],a:"23",h:"Recuerda: la multiplicación se hace antes que la suma.",e:"Primero 4 × 5 = 20 y luego 3 + 20 = 23."},
+{q:"Resuelve: (10 − 4) × 3",o:["18","22","12","30"],a:"18",h:"Primero lo que está dentro del paréntesis.",e:"(10 − 4) = 6 y 6 × 3 = 18."},
+{q:"Resuelve: 20 − 6 ÷ 2",o:["7","17","10","14"],a:"17",h:"La división va antes que la resta: calcula primero 6 ÷ 2.",e:"6 ÷ 2 = 3 y 20 − 3 = 17."}]}
+];
+const $=id=>document.getElementById(id);
+const S=P.map(()=>({i:0,ok:0,tried:false,solved:false,done:false}));
+let cur=0,nombre="";
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const passed=p=>S[p].done&&S[p].ok>=2;
+const nPass=()=>S.reduce((n,_,p)=>n+(passed(p)?1:0),0);
+
+function fig(f){const W=160,H=Math.min(100,Math.max(40,Math.round(160*f[1]/f[0])));
+return `<svg class="fig" width="${W+70}" height="${H+50}" viewBox="-35 -20 ${W+70} ${H+50}" role="img" aria-label="Rectángulo de ${f[0]} ${f[2]} por ${f[1]} ${f[2]}"><rect width="${W}" height="${H}" fill="#ffe3a3" stroke="#7a3e0e" stroke-width="4" rx="4"/><text x="${W/2}" y="-6" text-anchor="middle" font-size="16" fill="#3b2a14" font-weight="700">${f[0]} ${f[2]}</text><text x="${W+8}" y="${H/2+5}" font-size="16" fill="#3b2a14" font-weight="700">${f[1]} ${f[2]}</text></svg>`}
+
+function drawChips(){$("chips").innerHTML=P.map((p,i)=>{const c=["chip"];if(i===cur)c.push("on");if(S[i].done)c.push(passed(i)?"pass":"fail");
+return `<button class="${c.join(" ")}" onclick="go(${i})" aria-label="${p.t}">${S[i].done?(passed(i)?"✅":"🔁"):p.ic} ${i+1}</button>`}).join("")}
+
+function go(i){cur=i;render()}
+
+function render(){drawChips();const p=P[cur],s=S[cur],box=$("quiz");
+if(s.done){const ok=passed(cur);
+box.innerHTML=`<h3>${p.t}</h3><div style="text-align:center"><div style="font-size:3rem">${ok?"🎉":"💪"}</div><div class="stars">${"⭐".repeat(s.ok)}${"☆".repeat(3-s.ok)}</div><p><b>${s.ok} de 3 a la primera.</b> ${ok?"¡Prueba superada! El Rey Número está impresionado.":"Casi lo tienes. ¡Repite la prueba para superarla (necesitas 2 aciertos a la primera)!"}</p></div>
+<div class="bar"><button class="btn alt" onclick="retry()">🔁 Repetir prueba</button><button class="btn" onclick="next()">${cur<4?"Siguiente prueba ➜":"Ver mi recompensa 🏅"}</button></div>`;return}
+const q=p.q[s.i];
+box.innerHTML=`<h3>${p.ic} ${p.t}</h3><div class="qn">${p.s} · Pregunta ${s.i+1} de 3</div>
+<div class="q">${q.q}</div>${q.f?fig(q.f):""}
+<div class="opts">${shuffle(q.o).map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join("")}</div>
+<div class="fb" id="fb" role="status">👆 Elige una respuesta.</div>
+<div class="bar"><button class="btn alt" onclick="${cur>0?"go(cur-1)":"void 0"}" ${cur===0?"disabled":""}>⬅ Prueba anterior</button><button class="btn" id="bNext" onclick="nextQ()" disabled>${s.i<2?"Siguiente pregunta ➜":"Terminar prueba ✔"}</button></div>`;
+box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b))}
+
+function answer(b){const s=S[cur];if(s.solved)return;const q=P[cur].q[s.i],fb=$("fb");
+if(b.dataset.v===q.a){s.solved=true;if(!s.tried)s.ok++;b.classList.add("good");
+document.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+fb.className="fb good";fb.innerHTML=`🎉 <b>¡Muy bien, grumete!</b> ${q.e}`;$("bNext").disabled=false;}
+else{s.tried=true;b.classList.add("wrong");b.disabled=true;fb.className="fb bad";
+fb.innerHTML=`🤔 <b>¡Casi!</b> Pista: ${q.h} <b>Inténtalo de nuevo.</b>`;}}
+
+function nextQ(){const s=S[cur];s.solved=false;s.tried=false;if(s.i<2)s.i++;else s.done=true;render();rewardUpdate();if(s.done)$("pruebas").scrollIntoView()}
+function retry(){S[cur]={i:0,ok:0,tried:false,solved:false,done:false};render();rewardUpdate()}
+function next(){if(cur<4){cur++;render();$("pruebas").scrollIntoView()}else $("recompensa").scrollIntoView()}
+
+function badge(n){return `<svg viewBox="0 0 240 290" role="img" aria-label="Insignia Tripulante Matemático"><defs><radialGradient id="g1" cx=".35" cy=".3"><stop offset="0" stop-color="#fff2a8"/><stop offset=".6" stop-color="#f4b400"/><stop offset="1" stop-color="#b87d00"/></radialGradient></defs>
+<path d="M60 180 L30 270 L75 250 L95 280 L115 190Z" fill="#a52a1e"/><path d="M180 180 L210 270 L165 250 L145 280 L125 190Z" fill="#a52a1e"/>
+<circle cx="120" cy="112" r="98" fill="url(#g1)" stroke="#8a5a00" stroke-width="4"/><circle cx="120" cy="112" r="78" fill="#1d6fa5" stroke="#fff6dc" stroke-width="5"/>
+<text x="120" y="62" text-anchor="middle" font-size="20" fill="#ffd23f">★ ★ ★</text><text x="120" y="118" text-anchor="middle" font-size="58">⚓</text>
+<text x="120" y="150" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Fredoka,Arial,sans-serif">TRIPULANTE</text>
+<text x="120" y="174" text-anchor="middle" font-size="22" font-weight="700" fill="#ffd23f" font-family="Fredoka,Arial,sans-serif">MATEMÁTICO</text>
+<rect x="40" y="208" width="160" height="34" rx="8" fill="#c0392b" stroke="#fff6dc" stroke-width="3"/>
+<text x="120" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Fredoka,Arial,sans-serif">${n.replace(/[<>&]/g,"")||"Grumete"}</text></svg>`}
+
+function rewardUpdate(){const n=nPass(),fin=S.every(x=>x.done);$("pbar").style.width=n/5*100+"%";
+$("rstate").textContent=`Pruebas superadas: ${n} de 5 (necesitas 4)`;
+const c=$("rcard");
+if(n>=4){const keep=document.getElementById("nm");nombre=keep?keep.value:nombre;
+c.innerHTML=`<h3>🎉 ¡Has abierto el tesoro del Rey Número!</h3><p>Has superado ${n} pruebas. ¡Eres un auténtico <b>Tripulante Matemático</b>!</p><div id="bd">${badge(nombre)}</div><p style="margin:6px 0">Escribe tu nombre para ponerlo en la insignia:</p><input id="nm" maxlength="18" placeholder="Tu nombre de pirata" value="${nombre.replace(/"/g,"")}" aria-label="Tu nombre"><p>👑💎💰 ¡Enhorabuena, ${nombre||"valiente"}!</p>`;
+$("nm").oninput=e=>{nombre=e.target.value;$("bd").innerHTML=badge(nombre)};
+if(keep===null&&n===4||keep===null)setTimeout(()=>$("recompensa").scrollIntoView(),50)}
+else if(fin){c.innerHTML=`<h3>🔒 El cofre sigue cerrado</h3><p>Has superado ${n} pruebas y necesitas 4. ¡Repite las pruebas marcadas con 🔁 para abrirlo!</p>`}
+else c.innerHTML=`<h3>🔒 El cofre está cerrado</h3><div style="font-size:3rem">🧰</div><p>Supera 4 de las 5 pruebas para conseguir la insignia <b>«Tripulante Matemático»</b>.</p>`}
+
+/* Voz del capitán */
+const syn=window.speechSynthesis;
+function speak(){if(!syn||!window.SpeechSynthesisUtterance){$("vnote").style.display="block";return}
+syn.cancel();const u=new SpeechSynthesisUtterance($("speech").textContent);u.lang="es-ES";
+const v=syn.getVoices().find(x=>/^es/i.test(x.lang));if(v)u.voice=v;u.rate=.95;u.pitch=.7;
+u.onstart=()=>$("bubble").classList.add("talk");u.onend=u.onerror=()=>$("bubble").classList.remove("talk");syn.speak(u)}
+$("bSpeak").onclick=speak;
+$("bStop").onclick=()=>{if(syn){syn.cancel();$("bubble").classList.remove("talk")}};
+if(!syn)$("vnote").style.display="block";
+
+render();rewardUpdate();
+</script>
+</body>
+</html>
